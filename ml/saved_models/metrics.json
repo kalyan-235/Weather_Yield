@@ -1,0 +1,33 @@
+{
+  "best_model": "Hist Gradient Boosting",
+  "metrics": {
+    "Random Forest": {
+      "mae": 0.1851305312652298,
+      "rmse": 0.2372348460602662,
+      "r2": 0.9329371448869854
+    },
+    "Hist Gradient Boosting": {
+      "mae": 0.1764674302257546,
+      "rmse": 0.2254743173932289,
+      "r2": 0.939421398958539
+    }
+  },
+  "rows": 864,
+  "train_rows": 691,
+  "test_rows": 173,
+  "features": [
+    "rainfall_mm",
+    "temperature_c",
+    "humidity_pct",
+    "soil_ph",
+    "soil_moisture_pct",
+    "latitude",
+    "longitude",
+    "month",
+    "rain_temp_index",
+    "humidity_temp_index",
+    "crop_code",
+    "region_code"
+  ],
+  "data_notice": "Synthetic demonstration dataset"
+}

@@ -1,0 +1,5 @@
+import React,{useState} from 'react';
+import {api} from '../services/api';
+import {useData,Title,Panel,Status,Table} from '../components/common/Ui';
+import {ResponsiveContainer,LineChart,Line,CartesianGrid,XAxis,YAxis,Tooltip,Legend,BarChart,Bar,AreaChart,Area} from 'recharts';
+export default function Models(){let m=useData(api.metrics);return <><Title k="MODEL EVALUATION" t="Model performance" s="Compare held-out evaluation metrics."/><Status l={m.l} e={m.e}/>{m.d&&<><div className="cards"><div className="card"><small>Selected model</small><b>{m.d.best_model}</b></div><div className="card"><small>Training rows</small><b>{m.d.train_rows}</b></div><div className="card"><small>Test rows</small><b>{m.d.test_rows}</b></div></div><Panel t="Model comparison" s="Lower MAE/RMSE and higher R² are preferable."><Table rows={Object.entries(m.d.metrics).map(([name,v])=>({name,mae:v.mae.toFixed(3),rmse:v.rmse.toFixed(3),r2:v.r2.toFixed(3)}))} cols={ [['name','Model'],['mae','MAE'],['rmse','RMSE'],['r2','R²']]}/><p className="muted">Metrics describe the synthetic demonstration dataset only.</p></Panel></>}</>}

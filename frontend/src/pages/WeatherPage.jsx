@@ -1,0 +1,5 @@
+import React,{useState} from 'react';
+import {api} from '../services/api';
+import {useData,Title,Panel,Status,Table} from '../components/common/Ui';
+import {ResponsiveContainer,LineChart,Line,CartesianGrid,XAxis,YAxis,Tooltip,Legend,BarChart,Bar,AreaChart,Area} from 'recharts';
+export default function Weather(){let t=useData(api.trends),r=useData(api.regions);return <><Title k="CLIMATE PATTERNS" t="Weather analysis" s="Compare rainfall and temperature patterns over time and across regions."/><Status l={t.l||r.l} e={t.e||r.e}/>{t.d&&<Panel t="Monthly rainfall and temperature"><ResponsiveContainer width="100%" height={300}><AreaChart data={t.d}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="month"/><YAxis/><Tooltip/><Legend/><Area dataKey="rainfall_mm" name="Rainfall (mm)" stroke="#477fc0" fill="#477fc0" fillOpacity={.18}/><Line dataKey="temperature_c" name="Temperature (°C)" stroke="#d58b3e"/></AreaChart></ResponsiveContainer></Panel>}{r.d&&<Panel t="Regional climate summary"><Table rows={r.d} cols={ [['region','Region'],['average_rainfall','Rainfall mm'],['average_temperature','Temperature °C'],['average_yield','Yield t/ha']]}/></Panel>}</>}
